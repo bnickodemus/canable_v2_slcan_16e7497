@@ -1,0 +1,5 @@
+when you need dronecan but all you got is a MKS CANable V2 
+
+initial fw version is commit 16e7497
+https://github.com/normaldotcom/canable2-fw/commit/16e7497
+16e7497ebfaa2ab6d1fe023784f10d839351258a

@@ -65,3 +65,84 @@ Plug in your CANable2 while pressing down the BOOT button. The blue LED should b
 ## License
 
 See LICENSE.md
+
+
+## Diff
+
+$ git diff
+diff --git a/inc/can.h b/inc/can.h
+index 9b3fc89..917b0c1 100644
+--- a/inc/can.h
++++ b/inc/can.h
+@@ -12,7 +12,7 @@ enum can_bitrate {
+     CAN_BITRATE_250K,
+     CAN_BITRATE_500K,
+     CAN_BITRATE_750K,
+-    CAN_BITRATE_1000K,
++    CAN_BITRATE_1000K, // 8
+        CAN_BITRATE_83_3K,
+
+        CAN_BITRATE_INVALID,
+diff --git a/src/slcan.c b/src/slcan.c
+index 4cdf4c0..bce953b 100644
+--- a/src/slcan.c
++++ b/src/slcan.c
+@@ -151,19 +151,31 @@ int32_t slcan_parse_str(uint8_t *buf, uint8_t len)
+     // Handle each incoming command
+     switch(buf[0])
+     {
++               case 'F':
++               {
++                       uint8_t* cp = "F00\r";
++                       cdc_transmit((uint8_t*)cp, strlen(cp)); // return success code...
++                       return 0;
++               }
+        // Open channel
+                case 'O':
++               {
+                        can_enable();
++                       uint8_t* cp = "\r";
++                       cdc_transmit((uint8_t*)cp, strlen(cp)); // return success code...
+                        return 0;
+-
++               }
+                // Close channel
+                case 'C':
++               {
+                can_disable();
++                       uint8_t* cp = "\r";
++                       cdc_transmit((uint8_t*)cp, strlen(cp)); // return success code...
+                return 0;
+-
++               }
+            // Set nominal bitrate
+                case 'S':
+-
++               {
+                // Check for valid bitrate
+                if(buf[1] >= CAN_BITRATE_INVALID)
+                {
+@@ -171,8 +183,10 @@ int32_t slcan_parse_str(uint8_t *buf, uint8_t len)
+                }
+
+                        can_set_bitrate(buf[1]);
++                       uint8_t* cp = "\r";
++                       cdc_transmit((uint8_t*)cp, strlen(cp)); // return success code...
+                return 0;
+-
++               }
+            // Set data bitrate
+                case 'Y':
+
+@@ -293,7 +307,11 @@ int32_t slcan_parse_str(uint8_t *buf, uint8_t len)
+
+                // Invalid command
+                default:
++               {
++                       uint8_t* cp = "\r";
++                       cdc_transmit((uint8_t*)cp, strlen(cp)); // return success code...
+                        return -1;
++               }
+     }
+
+     // Start parsing at second byte (skip command byte)
