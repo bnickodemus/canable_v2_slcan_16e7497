@@ -69,6 +69,7 @@ See LICENSE.md
 
 ## Diff
 
+'''
 $ git diff
 diff --git a/inc/can.h b/inc/can.h
 index 9b3fc89..917b0c1 100644
@@ -146,3 +147,4 @@ index 4cdf4c0..bce953b 100644
      }
 
      // Start parsing at second byte (skip command byte)
+'''
